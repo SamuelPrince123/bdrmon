@@ -1,0 +1,194 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND (FULL + NOT CUT) */
+body {
+  background: url('./monbdrPIC/back.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  background-color: black;
+  color: white;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+}
+
+.logo img {
+  height: 75px; /* 🔥 BIGGER LOGO */
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  font-size: 30px;
+  cursor: pointer;
+  display: none;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+/* CARD STYLE */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border-radius: 15px;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: rgba(0,234,255,0.2);
+  box-shadow: 0 0 15px #00eaff;
+}
+
+/* ================= CLOSE BUTTON ================= */
+.close-btn {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+}
+
+/* ================= MOBILE CENTER BUTTON ================= */
+.mobile-center {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+.start-btn {
+  padding: 15px 30px;
+  background: #00eaff;
+  color: black;
+  font-weight: bold;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+/* ================= TABLE ================= */
+.table-container {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.1);
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+th {
+  background: rgba(0,234,255,0.3);
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #00eaff;
+  color: black;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .mobile-center {
+    display: flex;
+  }
+
+  /* FULL SCREEN MENU OVERLAY */
+  .dashboard {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    padding: 80px 20px;
+    z-index: 10;
+
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .dashboard.show {
+    display: grid;
+  }
+
+  /* SHOW CLOSE BUTTON ONLY WHEN MENU OPEN */
+  .dashboard.show .close-btn {
+    display: block;
+  }
+
+  /* HIDE START BUTTON WHEN MENU OPEN */
+  .mobile-center.hide {
+    display: none;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+}
